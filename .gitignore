@@ -1,0 +1,19 @@
+# 历史产物（每日生成的图片与文案，非流程代码）
+outputs/
+
+# 早期研究档案
+research/
+
+# 模板渲染缓存与原始备份
+template/output/
+template/_original_backup/
+
+# 本地工作记忆、草稿与临时脚本
+.workbuddy/memory/
+.workbuddy/scratch/
+
+# Python 与系统缓存
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

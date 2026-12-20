@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>量化的边界又被推了一格 | QuantCorner</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-size: min(1.1574074vw, 10px);
+      --paper: #f6f2e7;
+      --ink: #192b36;
+      --muted: #5c574e;
+      --red: #823d3a;
+      --rule: #cfc5b4;
+      --type: "Times New Roman", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e3ded1; color: var(--ink); }
+    .page {
+      display: flex;
+      flex-direction: column;
+      width: min(100%, 86.4rem);
+      min-height: 115.2rem;
+      margin: 0 auto;
+      padding: 7.2rem 7.2rem 6.4rem;
+      background: var(--paper);
+      font-family: var(--type);
+    }
+    .masthead {
+      border-top: 0.6rem double var(--red);
+      border-bottom: 1px solid var(--red);
+      padding: 1.35rem 0 1.2rem;
+      text-align: center;
+      font-size: 2.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .headline {
+      margin: 4.75rem 0 0;
+      padding-bottom: 3.5rem;
+      border-bottom: 0.25rem solid var(--red);
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 6.27rem;
+      line-height: 1.18;
+      font-weight: 800;
+    }
+    .subtitle {
+      margin: 1.85rem 0 0;
+      color: var(--muted);
+      font-size: 2.6rem;
+      line-height: 1.25;
+    }
+    .data {
+      margin: 3rem 0 3.3rem;
+      padding: 2.15rem 2.6rem 2rem;
+      border: 1px solid var(--rule);
+      background: #eee7d8;
+    }
+    .data h2 {
+      margin: 0;
+      font-size: 2.65rem;
+      line-height: 1.2;
+    }
+    dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin: 1.4rem 0 0.9rem;
+    }
+    .metric + .metric { border-left: 1px solid var(--rule); padding-left: 3rem; }
+    dt {
+      color: var(--muted);
+      font: 1.86rem/1.25 var(--type);
+      letter-spacing: 0.09em;
+    }
+    dd {
+      margin: 0.25rem 0 0;
+      font: 4.35rem/1.12 var(--type);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .data-note {
+      margin: 0;
+      color: var(--muted);
+      font: 1.85rem/1.35 var(--type);
+    }
+    .story {
+      display: grid;
+      grid-template-columns: 4.7rem 1fr;
+      gap: 0.8rem;
+      padding: 2.05rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .story-number {
+      color: var(--red);
+      font: 2.65rem/1.3 var(--type);
+    }
+    .story h2 {
+      margin: 0 0 0.75rem;
+      font-size: 3.2rem;
+      line-height: 1.2;
+    }
+    .story p, .observation p {
+      margin: 0;
+      color: var(--muted);
+      font: 2.37rem/1.48 var(--type);
+    }
+    .observation {
+      margin: 1.1rem 0 2.3rem;
+      padding: 1.25rem 0 1.25rem 1.65rem;
+      border-left: 0.35rem solid var(--red);
+    }
+    .observation strong { color: var(--red); margin-right: 0.65em; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+    a:focus-visible { outline: 2px solid var(--red); outline-offset: 0.4rem; }
+    .folio {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-top: auto;
+      padding-top: 1.65rem;
+      border-top: 1px solid var(--red);
+      color: var(--red);
+      font: 2.2rem/1.4 var(--type);
+    }
+    .folio span { font: 2.12rem/1.4 var(--type); letter-spacing: 0.06em; }
+    @page { size: 228.6mm 304.8mm; margin: 0; }
+    @media print {
+      :root { font-size: 10px; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body data-topic="finance" data-view="inner">
+  <main class="page">
+    <header>
+      <div class="masthead" data-field="common.brand"></div>
+      <div class="headline">
+        <h1 data-field="storyTitle"></h1>
+        <p class="subtitle" data-field="storySubtitle"></p>
+      </div>
+    </header>
+
+    <section class="data" aria-labelledby="quant-data">
+      <h2 id="quant-data" data-field="dataTitle"></h2>
+      <dl data-items="finance-metrics-tpl" data-items-src="finance.metrics"></dl>
+      <p class="data-note" data-field="dataNote"></p>
+    </section>
+
+    <div data-items="finance-stories-tpl" data-items-src="finance.stories"></div>
+
+    <aside class="observation">
+      <p><strong data-field="observationLabel"></strong><span data-field="observation"></span></p>
+    </aside>
+
+    <nav class="folio" aria-label="本期页码">
+      <a href="#" data-link="financeCover" data-field="innerFolioBack"></a>
+      <span data-field="innerFolioRight"></span>
+    </nav>
+  </main>
+
+  <template id="finance-metrics-tpl">
+    <div class="metric"><dt lang="en">{{label}}</dt><dd>{{value}}</dd></div>
+  </template>
+  <template id="finance-stories-tpl">
+    <section class="story">
+      <span class="story-number" aria-hidden="true">{{no}}</span>
+      <div><h2>{{title}}</h2><p>{{desc}}</p></div>
+    </section>
+  </template>
+  <script src="content.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金融与量化午报 · 第 01 期 | QuantCorner</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-size: min(1.1574074vw, 10px);
+      --paper: #f6f2e7;
+      --ink: #192b36;
+      --muted: #5c574e;
+      --red: #823d3a;
+      --rule: #cfc5b4;
+      --type: "Times New Roman", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #e3ded1; color: var(--ink); }
+    .page {
+      display: flex;
+      flex-direction: column;
+      width: min(100%, 86.4rem);
+      min-height: 115.2rem;
+      margin: 0 auto;
+      padding: 7.2rem 7.2rem 6.4rem;
+      background: var(--paper);
+      font-family: var(--type);
+    }
+    .masthead {
+      border-top: 0.6rem double var(--red);
+      border-bottom: 1px solid var(--red);
+      padding: 1.35rem 0 1.2rem;
+      text-align: center;
+      font-size: 2.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .edge-note {
+      margin: 1.6rem 0 0;
+      color: var(--muted);
+      font-size: 2.1rem;
+      letter-spacing: 0.14em;
+      text-align: center;
+    }
+    .headline {
+      margin: 5.75rem 0 0;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 9.7rem;
+      line-height: 1.1;
+      letter-spacing: 0.015em;
+      font-weight: 800;
+    }
+    .edition {
+      display: inline-block;
+      margin: 3.5rem 0 0;
+      padding: 0.8rem 1.65rem 0.65rem;
+      border: 1px solid var(--red);
+      color: var(--red);
+      font: 2.35rem/1.2 var(--type);
+      letter-spacing: 0.055em;
+    }
+    .digest {
+      margin-top: 5.4rem;
+      border-top: 0.25rem solid var(--red);
+    }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: 0;
+      padding: 2.6rem 0 1.7rem;
+      font-size: 3.25rem;
+      line-height: 1.2;
+    }
+    .section-title span {
+      color: var(--red);
+      font: 1.7rem/1.2 var(--type);
+      letter-spacing: 0.11em;
+    }
+    ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    li {
+      display: grid;
+      grid-template-columns: 4.8rem 1fr;
+      gap: 1.1rem;
+      padding: 2.75rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    .index {
+      padding-top: 0.27rem;
+      color: var(--red);
+      font: 2.6rem/1.15 var(--type);
+      font-variant-numeric: tabular-nums;
+    }
+    h3 {
+      margin: 0 0 0.75rem;
+      font-size: 3.45rem;
+      line-height: 1.22;
+      overflow-wrap: anywhere;
+    }
+    li p {
+      margin: 0;
+      color: var(--muted);
+      font: 2.35rem/1.45 var(--type);
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+    a:focus-visible { outline: 2px solid var(--red); outline-offset: 0.4rem; }
+    .folio {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-top: auto;
+      padding-top: 1.65rem;
+      border-top: 1px solid var(--red);
+      color: var(--red);
+      font: 2.2rem/1.4 var(--type);
+    }
+    .folio span { font: 2.12rem/1.4 var(--type); letter-spacing: 0.06em; }
+    @page { size: 228.6mm 304.8mm; margin: 0; }
+    @media print {
+      :root { font-size: 10px; }
+      body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body data-topic="finance" data-view="cover">
+  <main class="page">
+    <header>
+      <div class="masthead" data-field="common.brand"></div>
+      <p class="edge-note" data-field="common.edgeNote"></p>
+      <div class="headline">
+        <h1 data-field="coverTitle"></h1>
+        <p class="edition"><time datetime="2026-11-27" data-field="date"></time> · <span data-field="issue"></span></p>
+      </div>
+    </header>
+
+    <section class="digest" aria-labelledby="summary">
+      <h2 id="summary" class="section-title"><span data-field="sectionTitle"></span><span lang="en" data-field="sectionTitleEn"></span></h2>
+      <ol role="list" data-items="finance-headlines-tpl" data-items-src="finance.headlines"></ol>
+    </section>
+
+    <nav class="folio" aria-label="本期页码">
+      <span data-field="folioLeft"></span>
+      <a href="#" data-link="financeInner" data-field="folioLink"></a>
+    </nav>
+  </main>
+
+  <template id="finance-headlines-tpl">
+    <li>
+      <span class="index" aria-hidden="true">{{no}}</span>
+      <div><h3><a href="#" data-link="financeInner">{{title}}</a></h3><p>{{desc}}</p></div>
+    </li>
+  </template>
+  <script src="content.js"></script><script src="app.js"></script>
+</body>
+</html>
