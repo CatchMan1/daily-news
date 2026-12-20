@@ -26,7 +26,7 @@ window.XHS_CONTENT = {
         storyTitleBottom: "证明 BSD 猜想",
         points: [
           { no: "01", title: "896 页 + 4 篇预印本", desc: "OpenAI（12/19）合并修订稿：主论文 896 页、共 4 篇预印本，称椭圆曲线的代数秩等于 L 函数在 1 处的零点阶数。" },
-          { no: "02", title: "尚未同行评审", desc: "克雷所仍列未解决（奖金 100 万美元）；仓库称材料出自未具名内部模型、属「原始研究数据」，贡献者未本地跑 Lean。" }
+          { no: "02", title: "尚未同行评审", desc: "克雷所仍列未解决（奖金 100 万美元）；仓库称材料出自未具名内部模型、属「原始研究数据」，暂无同行评审。" }
         ],
         observationLabel: "QuantCorner 观察",
         observation: "先发论文再等审稿，AI 数学进入「声称—验证」两段式。",
@@ -38,7 +38,7 @@ window.XHS_CONTENT = {
         storyTitleTop: "DeepSeek 3FS",
         storyTitleBottom: "揭开缓存账本",
         points: [
-          { no: "01", title: "15 页论文，1 EiB 存储", desc: "DeepSeek（12/19）首发 3FS 系统论文：多套集群合计约 1 EiB，划出 100 PiB 专存推理 KV 缓存，共 300 个存储节点。" },
+          { no: "01", title: "15 页论文，1 EiB 存储", desc: "DeepSeek（12/19）首发 3FS 论文：集群合计约 1 EiB，划出 100 PiB 专存 KV 缓存，共 300 个节点。" },
           { no: "02", title: "V4-Pro 命中率 97.6%", desc: "官方一周实测：V4-Pro 平均 97.6%（始终高于 96.3%）、V4-Flash 95.0%；日均服务超 100 万亿 Token。" }
         ],
         observationLabel: "QuantCorner 观察",
@@ -88,7 +88,7 @@ window.XHS_CONTENT = {
           { no: "02", title: "全球超 200 只产品跟踪", desc: "同上：纳指 100 追踪纳斯达克最大非金融公司，超 200 只产品挂钩、资产规模超 8000 亿美元。" }
         ],
         observationLabel: "QuantCorner 观察",
-        observation: "快速纳入把新股到被动买盘的等待压到 15 个交易日。",
+        observation: "快速纳入把等待压到 15 个交易日。",
         innerFolioBack: "← 返回封面",
         innerFolioRight: "02 / 04"
       },
@@ -103,7 +103,7 @@ window.XHS_CONTENT = {
           { no: "02", title: "12/9 已加息 25bp", desc: "同上：联邦基金利率至 4.00%–4.25%，点阵图明年累计加息 50bp；他预计 2027 年通胀约 2.5%、2029 年回 2%。" }
         ],
         observationLabel: "QuantCorner 观察",
-        observation: "AI 资本开支把中性利率往上推，降息叙事暂时退场。",
+        observation: "AI 资本开支正把中性利率往上推。",
         innerFolioBack: "← 上一条",
         innerFolioRight: "03 / 04"
       },
@@ -111,14 +111,14 @@ window.XHS_CONTENT = {
         storyTitle: "互联网用电增 36.3%",
         storySubtitle: "第 03 条 · 能源数据",
         dataTitle: "11 月用电摘录",
-        metrics: [ { label: "全社会用电", value: "8720亿kWh" }, { label: "同比", value: "+4.3%" } ],
+        metrics: [ { label: "全社会用电", value: "8720亿度" }, { label: "同比", value: "+4.3%" } ],
         dataNote: "国家能源局（12/19）、新华社、央视网：11 月全社会用电量 8720 亿千瓦时、同比 +4.3%，为下半年最高增速。",
         stories: [
           { no: "01", title: "互联网数据服务 97 亿度，+36.3%", desc: "同上：第三产业用电 1714 亿度、+11.7%；充换电服务业 196 亿度、+67.2%；互联网数据服务 97 亿度、+36.3%。" },
           { no: "02", title: "高技术制造用电 +7.3%", desc: "同上：工业用电 5716 亿度、+2.1%；高技术及装备制造业 1099 亿度、+7.3%；1—11 月累计 98162 亿度、+3.7%。" }
         ],
         observationLabel: "QuantCorner 观察",
-        observation: "算力与充电是增量最快两块，工业仍是基本盘。",
+        observation: "算力与充电领跑，工业仍是基本盘。",
         innerFolioBack: "← 上一条",
         innerFolioRight: "04 / 04"
       }
